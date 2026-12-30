@@ -1,0 +1,15 @@
+{
+  "name": "staruml-mdj-export",
+  "owner": {
+    "name": "neuroner0425",
+    "url": "https://github.com/neuroner0425"
+  },
+  "plugins": [
+    {
+      "name": "staruml-mdj-export",
+      "source": "./",
+      "version": "0.1.0",
+      "description": "Convert saved StarUML .mdj projects into compact AI input, lightweight JSON, or per-diagram Mermaid and normalized JSON."
+    }
+  ]
+}

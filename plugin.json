@@ -1,0 +1,12 @@
+{
+  "name": "staruml-mdj-export",
+  "version": "0.1.0",
+  "description": "Convert saved StarUML .mdj projects into compact AI input, lightweight JSON, or per-diagram Mermaid and normalized JSON. Use for MDJ analysis, documentation, and conversion.",
+  "author": {
+    "name": "neuroner0425",
+    "url": "https://github.com/neuroner0425"
+  },
+  "repository": "https://github.com/neuroner0425/staruml-mdj-export",
+  "license": "MIT",
+  "skills": "./skills/"
+}

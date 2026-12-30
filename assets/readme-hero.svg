@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 316" role="img" aria-labelledby="title desc">
+  <title id="title">StarUML MDJ Export</title>
+  <desc id="desc">The design.mdj project contains two diagrams and exports to compact TXT, JSON and Mermaid.</desc>
+  <defs>
+    <linearGradient id="surface" x2="100%" y2="100%">
+      <stop stop-color="#101725"/>
+      <stop offset="1" stop-color="#1a3047"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M0 24V0h24" fill="none" stroke="#afccea" stroke-opacity=".13"/>
+    </pattern>
+  </defs>
+  <rect width="1120" height="316" rx="24" fill="url(#surface)"/>
+  <path d="M605 0h491a24 24 0 0 1 24 24v268a24 24 0 0 1-24 24H605Z" fill="url(#grid)"/>
+  <g font-family="system-ui, sans-serif">
+    <text x="52" y="73" fill="#80e8d1" font-size="16" font-weight="700" letter-spacing="3">STARUML AGENT SKILL</text>
+    <text x="49" y="146" fill="#f5f8ff" font-size="63" font-weight="750">StarUML</text>
+    <text x="49" y="213" fill="#f5f8ff" font-size="63" font-weight="750">MDJ Export</text>
+    <text x="53" y="258" fill="#bfcde1" font-size="21">Compact TXT / JSON / Mermaid</text>
+  </g>
+  <g fill="none" stroke="#80e8d1" stroke-width="2">
+    <path d="M774 158h42m0-80v160m0-160h36m-36 80h36m-36 80h36"/>
+    <circle cx="816" cy="158" r="4.5" fill="#80e8d1"/>
+  </g>
+  <g fill="#152437" stroke="#4b6c89">
+    <rect x="574" y="103" width="200" height="110" rx="12"/>
+    <rect x="852" y="52" width="216" height="52" rx="10"/>
+    <rect x="852" y="132" width="216" height="52" rx="10"/>
+    <rect x="852" y="212" width="216" height="52" rx="10"/>
+  </g>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="16" fill="#e6effd">
+    <text x="594" y="134" fill="#80e8d1">design.mdj</text>
+    <text x="594" y="162" fill="#bfcde1">01 Overview</text>
+    <text x="594" y="186" fill="#bfcde1">02 Detail view</text>
+    <text x="868" y="84">model.ai.txt</text>
+    <text x="868" y="164">model.compact.json</text>
+    <text x="868" y="244">diagrams/*.md</text>
+  </g>
+</svg>

@@ -1,0 +1,4 @@
+interface:
+  display_name: "StarUML MDJ Export"
+  short_description: "StarUML MDJ를 경량 TXT, JSON, Mermaid로 변환"
+  default_prompt: "$staruml-mdj-export 스킬로 StarUML MDJ 파일을 변환해줘."

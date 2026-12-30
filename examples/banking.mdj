@@ -1,0 +1,95 @@
+{
+  "_type": "Project",
+  "_id": "project",
+  "name": "Banking example",
+  "ownedElements": [
+    {
+      "_type": "UMLModel",
+      "_id": "model",
+      "name": "Banking",
+      "_parent": {
+        "$ref": "project"
+      },
+      "ownedElements": [
+        {
+          "_type": "UMLClass",
+          "_id": "account",
+          "name": "Account",
+          "_parent": {
+            "$ref": "model"
+          },
+          "attributes": [
+            {
+              "_type": "UMLAttribute",
+              "_id": "number",
+              "_parent": {
+                "$ref": "account"
+              },
+              "name": "number",
+              "type": "String",
+              "visibility": "private"
+            }
+          ]
+        },
+        {
+          "_type": "UMLClass",
+          "_id": "customer",
+          "name": "Customer",
+          "_parent": {
+            "$ref": "model"
+          }
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "overview",
+          "name": "Overview",
+          "_parent": {
+            "$ref": "model"
+          },
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "overview-account",
+              "_parent": {
+                "$ref": "overview"
+              },
+              "model": {
+                "$ref": "account"
+              }
+            },
+            {
+              "_type": "UMLClassView",
+              "_id": "overview-customer",
+              "_parent": {
+                "$ref": "overview"
+              },
+              "model": {
+                "$ref": "customer"
+              }
+            }
+          ]
+        },
+        {
+          "_type": "UMLClassDiagram",
+          "_id": "detail",
+          "name": "Account detail",
+          "_parent": {
+            "$ref": "model"
+          },
+          "ownedViews": [
+            {
+              "_type": "UMLClassView",
+              "_id": "detail-account",
+              "_parent": {
+                "$ref": "detail"
+              },
+              "model": {
+                "$ref": "account"
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
