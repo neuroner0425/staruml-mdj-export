@@ -7,13 +7,13 @@ cd "$repo_dir"
 if [ -d "$repo_dir/.git" ]; then
   git pull --ff-only
 else
-  echo "알림: git 저장소가 아니므로 pull을 건너뜁니다."
+  echo "Notice: not a git repository; skipping git pull."
 fi
 
 targets=("$@")
 if [ "${#targets[@]}" -eq 0 ]; then
   bash "$repo_dir/install.sh" --check all || {
-    echo "설치되지 않았거나 갱신이 필요한 링크가 있습니다. 예: bash install.sh all"
+    echo "One or more links are missing or outdated. Run: bash install.sh all"
     exit 1
   }
 else

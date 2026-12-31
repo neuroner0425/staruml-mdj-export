@@ -1,66 +1,66 @@
-# StarUML 공식 UML 예제 경량 출력 대조
+# Official StarUML UML Sample Comparison
 
-아래 표는 최초 대조 결과입니다. 수정 후 검증 결과는 문서 끝에 있습니다.
+The table below captures the initial audit. Post-fix verification results appear at the end of this document.
 
-현재 StarUML에 열린 공식 v8 UML 예제에서 다이어그램 28개와 최상위 뷰 754개의 ID, 유형, 모델 참조, 연결 끝점을 MCP로 읽었습니다. 저장된 MDJ와 모두 일치했습니다. 그 MDJ를 변환한 TXT와 경량 JSON의 다이어그램 목록과 대표 모델 정보 및 뷰 속성을 대조했습니다. 번호는 경량 출력의 다이어그램 번호입니다.
+28 diagrams and 754 top-level views from the official StarUML v8 UML sample were read via StarUML MCP (ID, type, model reference, and connection endpoints). All matched the saved `.mdj` file. The diagram list, representative model metadata, and view properties in the converted compact TXT and JSON outputs were compared against the source. Numbers match the diagram index in the compact output.
 
-| 번호 | 다이어그램 | 경량 출력에서 확인한 내용 | 빠지거나 모호해진 정보 |
+| # | Diagram | Confirmed in Compact Output | Missing or Ambiguous in Initial Audit |
 |---:|---|---|---|
-| 1 | Abstract Factory Design Pattern | 클래스, 인터페이스, 연산, 실현과 의존 관계 | 이번 비교에서 대표 구조의 차이 없음 |
-| 2 | Library Domain Model | 클래스, 열거형, 연관 다중성 | 속성의 ID 표시, 하이퍼링크 연결 |
-| 3 | StandardProfileL2 | 스테레오타입, 메타클래스, 확장과 일반화 | 스테레오타입 아이콘 |
-| 4 | Robustness Stereotypes | 스테레오타입과 메타클래스의 확장 | 스테레오타입 아이콘 |
-| 5 | StandardProfileL3 | 스테레오타입과 메타클래스의 확장 | 스테레오타입 아이콘 |
-| 6 | Android Camera Implementation Classes | 클래스, 인터페이스, 시그니처, 상속과 실현 | 이번 비교에서 대표 구조의 차이 없음 |
-| 7 | UML Property | 클래스 속성, 연관, 객체 슬롯 이름 | 속성의 ID 표시, 슬롯 값과 객체 분류자 |
-| 8 | UML Operation | 연산과 매개변수 | 조회 연산 여부인 `isQuery` |
-| 9 | Advanced Elements | 액션, 핀, 제어·객체 흐름 | 확장 영역의 병렬 실행 모드, 예외 처리기의 처리 본문 참조 |
-| 10 | Multi-Layered Web Architecture | 패키지 계층과 의존 관계 | 이번 비교에서 대표 구조의 차이 없음 |
-| 11 | Apache Tomcat 7 Server | 파트와 커넥터 | 이름 없는 파트가 연결에서 `Attribute`로 표시되어 끝점이 모호함 |
-| 12 | Observer Pattern | 협력, 인터페이스, 파트, 연관 | 이번 비교에서 대표 구조의 차이 없음 |
-| 13 | Use Case Model | 액터, 유스케이스, 포함과 일반화 | 시스템 경계에 어떤 유스케이스가 들어가는지 |
-| 14 | Domain Model | 클래스, 열거형 리터럴, 연관 | 일부 속성의 ID 표시 |
-| 15 | Components | 컴포넌트, 포트, 인터페이스, 커넥터 | 서로 다른 포트 연결이 `Connector Port -- Port`로 표시되어 끝점이 모호함 |
-| 16 | Login Controller | 객체, 슬롯 이름, 링크 | 객체의 분류자와 슬롯 값 |
-| 17 | Online Bookshop | 라이프라인, 커넥터, 메시지 | 메시지 가드와 메시지가 지나는 커넥터 참조 |
-| 18 | submit_comments | 라이프라인, 메시지, 피연산자 가드 | 복합 프래그먼트 연산자와 포함 메시지, 상호작용 참조 대상 |
-| 19 | Ticket Vending Machine | 액션, 분기, 제어·객체 흐름, 가드 | 스윔레인과 액션의 소속 관계 |
-| 20 | Electronic Prescriptions | 액션, 핀, 제어·객체 흐름 | 스윔레인과 액션의 소속 관계 |
-| 21 | Bank ATM Design Model | 파트, 포트, 커넥터 | 이름 없는 파트·포트 끝점의 구분 |
-| 22 | Bank ATM State Model | 상태, 의사 상태, 전이의 양 끝 | 전이 트리거 10개와 효과 3개의 연결 |
-| 23 | Website Timing | 라이프라인 4개, 상태 11개, 구간 17개, 눈금 7개, 메시지 6개, 시간·지속시간 제약 4개 | 이 항목들은 앞선 MCP 대조와 일치 |
-| 24 | Submit Comments | 액션, 제어 흐름, 분기 가드 | 상호작용 참조가 가리키는 내용과 연결에서의 역할 |
-| 25 | Post Comments | 라이프라인, 메시지, 지속시간 제약 이름 | 지속시간 제약의 최솟값과 최댓값인 `1s..4s` |
-| 26 | Information Flows | 정보 항목 4개와 흐름 5개의 양 끝 | 각 흐름이 전달하는 항목을 연결하는 `conveyed` 참조 5개 |
-| 27 | Book Club Web Application | 노드, 스테레오타입, 통신 경로 | 이번 비교에서 대표 구조의 차이 없음 |
-| 28 | Annotations on Diagram | 텍스트 주석과 이미지·선의 존재 | 이미지 내용과 자유선의 형상 |
+| 1 | Abstract Factory Design Pattern | Classes, interfaces, operations, realizations, dependencies | No representative structural difference in this audit |
+| 2 | Library Domain Model | Classes, enumerations, association multiplicities | Property ID marker, hyperlink target |
+| 3 | StandardProfileL2 | Stereotypes, metaclasses, extensions, generalizations | Stereotype icon |
+| 4 | Robustness Stereotypes | Stereotypes and metaclass extensions | Stereotype icon |
+| 5 | StandardProfileL3 | Stereotypes and metaclass extensions | Stereotype icon |
+| 6 | Android Camera Implementation Classes | Classes, interfaces, signatures, generalizations, realizations | No representative structural difference in this audit |
+| 7 | UML Property | Class properties, associations, object slot names | Property ID marker, slot values, object classifier |
+| 8 | UML Operation | Operations and parameters | Query flag (`isQuery`) |
+| 9 | Advanced Elements | Actions, pins, control/object flows | Parallel mode on expansion region, exception handler body reference |
+| 10 | Multi-Layered Web Architecture | Package hierarchy and dependencies | No representative structural difference in this audit |
+| 11 | Apache Tomcat 7 Server | Parts and connectors | Unnamed parts appeared as `Attribute`, making endpoints ambiguous |
+| 12 | Observer Pattern | Collaborations, interfaces, parts, associations | No representative structural difference in this audit |
+| 13 | Use Case Model | Actors, use cases, includes, generalizations | Which use cases lie inside a system boundary |
+| 14 | Domain Model | Classes, enumeration literals, associations | Some property ID markers |
+| 15 | Components | Components, ports, interfaces, connectors | Distinct port links appeared as `Connector Port -- Port`, making endpoints ambiguous |
+| 16 | Login Controller | Objects, slot names, links | Object classifier and slot values |
+| 17 | Online Bookshop | Lifelines, connectors, messages | Message guard and referenced connector |
+| 18 | submit_comments | Lifelines, messages, operand guards | Combined fragment operator, covered messages, interaction use target |
+| 19 | Ticket Vending Machine | Actions, decisions, control/object flows, guards | Swimlane membership for actions |
+| 20 | Electronic Prescriptions | Actions, pins, control/object flows | Swimlane membership for actions |
+| 21 | Bank ATM Design Model | Parts, ports, connectors | Disambiguation for unnamed part/port endpoints |
+| 22 | Bank ATM State Model | States, pseudostates, transition endpoints | 10 transition triggers and 3 transition effects |
+| 23 | Website Timing | 4 lifelines, 11 states, 17 segments, 7 ticks, 6 messages, 4 time/duration constraints | Matches MCP audit |
+| 24 | Submit Comments | Actions, control flows, decision guards | Interaction use target and connector role |
+| 25 | Post Comments | Lifelines, messages, duration constraint name | Duration constraint bounds (`1s..4s`) |
+| 26 | Information Flows | 4 information items and 5 flow endpoints | 5 `conveyed` references on flows |
+| 27 | Book Club Web Application | Nodes, stereotypes, communication paths | No representative structural difference in this audit |
+| 28 | Annotations on Diagram | Text annotations and presence of image/lines | Image payload and freeline geometry |
 
-우선순위가 높은 차이는 커넥터 끝점, 상태 전이의 트리거와 효과, 스윔레인 소속, 메시지 가드와 프래그먼트 범위, 정보 흐름의 전달 항목, 시퀀스의 지속시간 제약입니다. 이 정보는 연결 대상, 동작 조건 또는 시간 의미를 바꿉니다. 아이콘, 이미지와 자유선 형상은 화면 재현이 필요한 작업에서 중요합니다.
+The highest-priority gaps were connector endpoints, state transition triggers and effects, swimlane membership, message guards and fragment ranges, conveyed items on information flows, and duration constraints on sequence diagrams — all of which change link targets, behavioral conditions, or timing meaning. Icons, images, and freeline geometry matter when visual fidelity is required.
 
-## 수정 후 재검증
+## Post-Fix Verification
 
-- StarUML MCP의 다이어그램 28개와 최상위 뷰 754개가 저장된 원본과 일치했습니다. 경량 텍스트와 JSON에서 다이어그램 28개의 이름과 유형을 확인했습니다.
-- 커넥터 25개의 끝점을 원본 참조와 대조했습니다. 스윔레인 8개의 소속, 상태 전이의 트리거 10개와 효과 3개, 전달 항목 참조 5개를 확인했습니다.
-- 통신 메시지의 가드와 커넥터, 시퀀스 프래그먼트 연산자와 표시 범위, 상호작용 참조, 시퀀스의 `1s..4s` 제약을 확인했습니다. 타이밍도의 17개 구간과 HTTP 요청 시간 제약도 재확인했습니다.
-- ID 속성 표시, 쿼리 연산, 하이퍼링크 URL, 객체 분류자와 슬롯 값, 병렬 확장 영역, 예외 처리 본문, 유스케이스 경계가 경량 출력에 들어갑니다.
-- 원본 주석 이미지 데이터는 보조 파일의 값과 동일하고, 자유선 3개의 좌표와 선 스타일은 경량 결과에 남습니다. 공식 예제의 스테레오타입 아이콘 데이터는 비어 있어 아이콘 보존은 별도 테스트로 확인했습니다.
-- 유스케이스 경계와 프래그먼트 범위가 별도 모델 참조로 저장되지 않은 경우, 표시된 뷰의 배치에서 판정하고 `drawn`으로 표기합니다.
+- All 28 diagrams and 754 top-level views from StarUML MCP matched the saved source. Names and types of all 28 diagrams were confirmed in both compact TXT and compact JSON.
+- Checked 25 connector endpoints against source references, 8 swimlane memberships, 10 state transition triggers, 3 effects, and 5 `conveyed` references.
+- Confirmed communication message guards and connectors, sequence fragment operators and drawn ranges, interaction use targets, and the `1s..4s` duration constraint. Re-verified all 17 segments and HTTP request time constraints in the timing diagram.
+- Confirmed property ID markers, `isQuery` flags, hyperlink URLs, object classifiers and slot values, parallel expansion regions, exception handler bodies, and use case boundaries appear in compact output.
+- Embedded annotation image data matches the original payload verbatim in `model.assets.json`, and coordinates/styles for all 3 freeline edges are preserved. Because stereotype icon payloads in the official sample were empty, non-empty icon preservation is covered by dedicated unit tests.
+- When use case boundaries or fragment coverage are not stored as explicit model references, membership is inferred from view geometry and labeled `drawn`.
 
-## 경량 출력 개선 후 재검증
+## Token Benchmark After Compact Output Improvements
 
-아래 수치는 `o200k_base`로 파일 전체를 측정한 값입니다. 공식 예제는 MDJ 한 파일의 다이어그램 28개이며, 과제 원본 5개에는 다이어그램 7개가 들어 있습니다.
+The table below measures full output files using `o200k_base`. The official sample contains 28 diagrams in a single `.mdj` file; the 5 assignment originals contain 7 diagrams total.
 
-| 입력 | TXT 변경 전 | TXT 변경 후 | 경량 JSON 변경 전 | 경량 JSON 변경 후 |
+| Input | TXT Before | TXT After | Compact JSON Before | Compact JSON After |
 |---|---:|---:|---:|---:|
-| 1차 개선 전 | 513 | 513 | 583 | 583 |
-| 1차 개선 후 | 1,563 | 1,563 | 1,813 | 1,813 |
-| 2차 개선 후 | 1,320 | 1,319 | 1,571 | 1,571 |
-| 2차 개선 전 | 1,878 | 1,878 | 2,041 | 2,041 |
-| 2차 시퀀스 | 1,437 | 1,437 | 1,737 | 1,737 |
-| 과제 합계 | 6,711 | 6,710 | 7,745 | 7,745 |
-| 공식 예제 | 12,761 | 11,477 | 16,451 | 16,184 |
+| Assignment 1 (before) | 513 | 513 | 583 | 583 |
+| Assignment 1 (after) | 1,563 | 1,563 | 1,813 | 1,813 |
+| Assignment 2 (after) | 1,320 | 1,319 | 1,571 | 1,571 |
+| Assignment 2 (before) | 1,878 | 1,878 | 2,041 | 2,041 |
+| Assignment 2 (sequence) | 1,437 | 1,437 | 1,737 | 1,737 |
+| Assignment total | 6,711 | 6,710 | 7,745 | 7,745 |
+| Official sample | 12,761 | 11,477 | 16,451 | 16,184 |
 
-- 원본의 다이어그램 목록을 대조하고, 기존 요약 행과 메시지 순서를 비교했습니다. TXT의 소유자 묶음을 풀었을 때 경량 JSON의 행과 순서가 일치했습니다. 정규화 JSON, 기존 AI Markdown과 Mermaid도 변경 전 결과와 일치했습니다.
-- 공식 예제에서 상태 진입·종료 동작 각각 1건, 하위 상태 머신 참조 2건, 연관 끝 3곳의 한정자 4개, FIFO 속성 4건, 라이프라인 선택자 1건을 확인했습니다. 상태의 실행 중 동작은 별도 테스트로 검증했습니다.
-- 빈 아이콘 33개의 독립 행을 생략했습니다. 그림 코드가 있는 아이콘 3개는 스테레오타입에서 보조 파일로 연결하며, 내장 이미지 1개와 함께 원본 데이터가 그대로 남는 것을 확인했습니다.
-- 이번 검증은 확인된 필드와 기존에 출력하던 정보의 보존을 다룹니다. 원본 전체 속성의 보존 범위는 README의 경량 출력 설명을 참고하세요.
+- Verified the diagram list against source files and compared summary rows and message order. Expanding TXT owner-indentation groups matches compact JSON rows and order. Normalized JSON, legacy AI Markdown, and Mermaid outputs remain unchanged from before the optimization.
+- In the official sample, confirmed 1 entry and 1 exit activity on states, 2 submachine references, 4 qualifiers across 3 association ends, 4 FIFO ordering properties, and 1 lifeline selector. `doActivities` are verified by unit tests.
+- Omitted standalone rows for 33 empty icons. All 3 icons with drawing payloads link from their stereotype to `model.assets.json`, and 1 embedded image is preserved verbatim.
+- This verification covers the audited fields and previously emitted data. See [output-formats.md](output-formats.md) for the full preservation scope.

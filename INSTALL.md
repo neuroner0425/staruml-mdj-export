@@ -4,7 +4,7 @@
 
 ## Requirements
 
-- **Python 3.9+** (standard library only — no `pip install` needed)
+- **Python 3.9+** available in the agent's environment (standard library only — no `pip install` needed; the skill runs its bundled converter automatically)
 - **Optional (Mermaid SVG verification only):** local Mermaid, Puppeteer, and Chrome (see [skills/staruml-mdj-export/references/validation.md](skills/staruml-mdj-export/references/validation.md))
 
 ## Option 1 — Claude Code Plugin Marketplace
@@ -66,7 +66,7 @@ bash install.sh --uninstall codex   # or claude, antigravity, all
 
 | Symptom | Cause / Fix |
 | :--- | :--- |
-| `설치 실패: 다른 파일 또는 링크가 존재함` | Another file or symlink already exists at the target path. Inspect or remove it manually before re-running `install.sh`. |
-| `구버전 링크 감지(루트 경로)` | Run `bash install.sh <agent>` to repoint the symlink to `skills/staruml-mdj-export`. |
+| `Install failed: another file or link exists` | Another file or symlink already exists at the target path. Inspect or remove it manually before re-running `install.sh`. |
+| `Legacy root symlink detected` | Run `bash install.sh <agent>` to repoint the symlink to `skills/staruml-mdj-export`. |
 | `Error: Input must be a StarUML Project with an _id.` | The input JSON is not a saved StarUML `.mdj` project root (`_type: "Project"` with `_id`). Re-save from StarUML. |
-| Stale files remain in output directory | The converter overwrites matching filenames and retains unrelated files. Use a fresh `-o <dir>` per run. |
+| Stale files remain in output directory | The bundled converter overwrites matching filenames and retains unrelated files. Ask the agent to write to a fresh output directory per run. |

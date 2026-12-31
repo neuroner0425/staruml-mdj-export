@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/readme-hero.svg" alt="StarUML MDJ Export — 将 StarUML .mdj 项目转换为精简 TXT、JSON 和 Mermaid" width="100%" />
+<img src="assets/readme-hero.svg" alt="StarUML MDJ Export — 将 StarUML .mdj 项目转换为精简 AI 上下文、JSON 和 Mermaid 的 Agent 技能" width="100%" />
 
 # StarUML MDJ Export
 
-**将 StarUML `.mdj` 项目转换为高 token 效率的 AI 输入、结构化 JSON 和 Mermaid 图表。**
+**将 StarUML `.mdj` 项目转换为高 token 效率的 AI 上下文、结构化 JSON 和 Mermaid 图表的 Agent 技能。**
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](skills/staruml-mdj-export/scripts/mdj_export.py)
 [![Dependencies: None](https://img.shields.io/badge/dependencies-stdlib%20only-2ea44f)](skills/staruml-mdj-export/scripts/mdj_export.py)
@@ -23,9 +23,11 @@
 
 StarUML 原始 `.mdj` 文件是充满布局坐标、视图层级和重复引用的冗长 JSON。直接交给 LLM 会浪费上下文窗口，也难以追踪跨图关系。
 
+这个 **Agent 技能** 会在后台自动运行内置的零依赖转换器，生成精简的语义投影：
+
 - **Token 减少 97.1%** — 在 28 张图的官方 StarUML UML 示例上，从 398,988 降至 **11,477** tokens（`o200k_base`）。
 - **跨图去重** — 共享元素仅定义一次并标注所属图编号（如 `[1,2]`）；无视图元素保留在 `[off]` 下。
-- **零外部依赖** — 仅使用 Python 3.9+ 标准库即可在本地运行。
+- **无需手动运行 CLI** — 安装技能后直接用自然语言向 Agent 提问，内置的 Python 3.9+ 标准库脚本会自动完成转换。
 - **标准 `skills/` 结构** — 兼容 Claude Code Marketplace、`npx skills`、Codex 和 Antigravity。
 
 ## 安装
@@ -60,13 +62,14 @@ bash install.sh --check all  # 检查软链接状态
 
 ## 快速开始
 
-使用仓库自带的 [银行示例](examples/banking.mdj) 运行转换：
+安装技能后，直接向 Agent 提出需求即可：
 
-```bash
-python3 skills/staruml-mdj-export/scripts/mdj_export.py examples/banking.mdj -o output --mode text
+```text
+使用 staruml-mdj-export 技能将 examples/banking.mdj 转换为精简文本，
+并总结共享类和每张图的元素归属。
 ```
 
-*（根目录兼容入口 `python3 mdj_to_markdown.py ...` 仍可继续使用。）*
+*（在 Codex 中也可以使用 `$staruml-mdj-export` 触发。）*
 
 <details open>
 <summary><strong>Before / After</strong> — <code>examples/banking.mdj</code> (95 行) → <code>model.ai.txt</code> (11 行)</summary>
@@ -85,7 +88,7 @@ python3 skills/staruml-mdj-export/scripts/mdj_export.py examples/banking.mdj -o 
 }
 ```
 
-**After**（`output/model.ai.txt`）：
+**After**（由技能生成的 `output/model.ai.txt`）：
 
 ```text
 UML summary | off = outside diagrams | -- association ends, -> directed
@@ -105,6 +108,21 @@ Class Customer
 
 </details>
 
+### 实用提示词示例
+
+```text
+# 设计评审
+使用 staruml-mdj-export 转换 design.mdj，并评审类职责、耦合度和缺失的关系。
+
+# 跨图一致性检查
+用 staruml-mdj-export 分析 system.mdj，检查 [off] 下的未展示元素，
+以及时序消息是否与类操作一致。
+
+# Mermaid 文档化
+使用 staruml-mdj-export 将 architecture.mdj 的所有图表导出为 Mermaid，
+并总结各图内容与转换注意事项。
+```
+
 ### 精简记法说明
 
 | 记法 | 含义 |
@@ -119,29 +137,15 @@ Class Customer
 
 完整记法与数据结构见 [skills/staruml-mdj-export/references/output-formats.md](skills/staruml-mdj-export/references/output-formats.md)。
 
-### 实用提示词示例
-
-```text
-# 设计评审
-使用 staruml-mdj-export 将 design.mdj 转换为精简 TXT (--mode text)，
-然后评审类职责、耦合度和缺失的关系。
-
-# 跨图一致性检查
-用 staruml-mdj-export 转换 system.mdj，检查 [off] 下的未展示元素，
-以及时序消息是否与类操作一致。
-
-# Mermaid 文档化
-对 architecture.mdj 运行 staruml-mdj-export --mode all，
-并总结生成的 diagrams/*.md 内容与转换注意事项。
-```
-
 ## 输出格式
 
-| 使用场景 | CLI 参数 | 生成文件 |
-| :--- | :--- | :--- |
-| 单一 AI 评审输入 | `--mode text` | `model.ai.txt` |
-| 程序可读取的摘要 | `--mode json` | `model.compact.json` |
-| 完整文档 + 规范化模型 | `--mode all` *（默认）* | `model.ai.txt`, `model.compact.json`, `model.json`, `model.ai.md`, `diagrams/*.md` |
+只需告诉 Agent 你的目标，技能会自动选择合适的导出模式：
+
+| 使用场景 | 对 Agent 的请求示例 | 技能模式 | 生成文件 |
+| :--- | :--- | :--- | :--- |
+| 单一 AI 评审输入 | *“精简文本”* / *“用于评审”* | `text` | `model.ai.txt` |
+| 程序可读取的摘要 | *“精简 JSON”* | `json` | `model.compact.json` |
+| 完整文档 + 规范化模型 | *“全量导出”* / *“Mermaid 图表”* | `all` *（默认）* | `model.ai.txt`, `model.compact.json`, `model.json`, `model.ai.md`, `diagrams/*.md` |
 
 > [!NOTE]
 > 被引用的内嵌图片与非空构造型图标会提取到 `model.assets.json`，精简输出中仅保留 `asset=model.assets.json#A1` 引用。
@@ -177,9 +181,9 @@ staruml-mdj-export/
 ├── plugin.json                      # 根目录插件清单
 ├── skills/
 │   └── staruml-mdj-export/          # 技能本体 (SSOT)
-│       ├── SKILL.md
-│       ├── agents/openai.yaml
-│       ├── scripts/                 # 转换器与 Mermaid 验证器
+│       ├── SKILL.md                 # Agent 指示文档
+│       ├── agents/openai.yaml       # Codex 技能元数据
+│       ├── scripts/                 # 内置转换器与 Mermaid 验证器
 │       └── references/              # 输出规范、验证与基准文档
 ├── examples/banking.mdj             # 最小多图示例
 ├── tests/                           # 单元测试与 StarUML 夹具
@@ -197,10 +201,20 @@ staruml-mdj-export/
 
 ## 开发
 
+<details>
+<summary>直接运行单元测试与内置脚本（贡献者 / CI）</summary>
+
 ```bash
+# 运行单元测试
 python3 -m unittest discover -s tests -v
+
+# 直接调用内置转换器（日常由技能内部自动调用）
 python3 skills/staruml-mdj-export/scripts/mdj_export.py examples/banking.mdj -o output --mode all
 ```
+
+*（根目录兼容入口 `python3 mdj_to_markdown.py ...` 仍可继续使用。）*
+
+</details>
 
 CI 通过 [`.github/workflows/tests.yml`](.github/workflows/tests.yml) 在 Python `3.9` 和 `3.13` 上运行。可选的 Mermaid SVG 渲染验证请参阅 [skills/staruml-mdj-export/references/validation.md](skills/staruml-mdj-export/references/validation.md)。
 

@@ -1,10 +1,10 @@
 <div align="center">
 
-<img src="assets/readme-hero.svg" alt="StarUML MDJ Export — StarUML .mdj 프로젝트를 경량 TXT, JSON, Mermaid로 변환" width="100%" />
+<img src="assets/readme-hero.svg" alt="StarUML MDJ Export — StarUML .mdj 프로젝트를 경량 AI 컨텍스트, JSON, Mermaid로 변환하는 에이전트 스킬" width="100%" />
 
 # StarUML MDJ Export
 
-**StarUML `.mdj` 프로젝트를 토큰 효율적인 AI 입력, 구조화 JSON, Mermaid 다이어그램으로 변환합니다.**
+**StarUML `.mdj` 프로젝트를 토큰 효율적인 AI 컨텍스트, 구조화 JSON, Mermaid 다이어그램으로 변환하는 에이전트 스킬입니다.**
 
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-3776AB?logo=python&logoColor=white)](skills/staruml-mdj-export/scripts/mdj_export.py)
 [![Dependencies: None](https://img.shields.io/badge/dependencies-stdlib%20only-2ea44f)](skills/staruml-mdj-export/scripts/mdj_export.py)
@@ -23,9 +23,11 @@
 
 StarUML `.mdj` 원본은 배치 좌표, 뷰 계층, 중복 참조가 가득한 장황한 JSON입니다. LLM에 그대로 전달하면 컨텍스트 창을 낭비하고 다이어그램 간 공유 구조를 파악하기 어렵습니다.
 
+이 **에이전트 스킬**은 내장된 무의존성 변환기를 대신 실행해 핵심 의미만 깔끔하게 투영합니다.
+
 - **토큰 97.1% 절감** — 공식 StarUML UML 예제(28개 다이어그램) 기준 398,988 → **11,477** 토큰 (`o200k_base`).
 - **다이어그램 간 중복 제거** — 공유 요소는 한 번만 정의하고 소속 번호(예: `[1,2]`)를 붙이며, 뷰가 없는 요소는 `[off]`에 보존합니다.
-- **외부 의존성 없음** — Python 3.9+ 표준 라이브러리만으로 로컬에서 동작합니다.
+- **CLI 수동 실행 불필요** — 스킬만 설치하고 에이전트에게 자연어로 요청하면, 내장 Python 3.9+ 표준 라이브러리 스크립트가 자동으로 변환합니다.
 - **표준 `skills/` 구조** — Claude Code 마켓플레이스, `npx skills`, Codex, Antigravity와 호환됩니다.
 
 ## 설치
@@ -60,13 +62,14 @@ bash install.sh --check all  # 링크 상태 확인
 
 ## 바로 실행
 
-프로젝트에 포함된 [은행 예제](examples/banking.mdj)를 변환해 보세요.
+스킬을 설치한 뒤 에이전트에게 그대로 요청하세요.
 
-```bash
-python3 skills/staruml-mdj-export/scripts/mdj_export.py examples/banking.mdj -o output --mode text
+```text
+staruml-mdj-export 스킬로 examples/banking.mdj를 경량 텍스트로 변환하고,
+공유 클래스와 다이어그램별 소속을 요약해줘.
 ```
 
-*(루트 호환 래퍼 `python3 mdj_to_markdown.py ...`도 그대로 사용할 수 있습니다.)*
+*(Codex에서는 `$staruml-mdj-export`로도 바로 호출할 수 있습니다.)*
 
 <details open>
 <summary><strong>Before / After</strong> — <code>examples/banking.mdj</code> (95줄) → <code>model.ai.txt</code> (11줄)</summary>
@@ -85,7 +88,7 @@ python3 skills/staruml-mdj-export/scripts/mdj_export.py examples/banking.mdj -o 
 }
 ```
 
-**After** (`output/model.ai.txt`):
+**After** (스킬이 생성한 `output/model.ai.txt`):
 
 ```text
 UML summary | off = outside diagrams | -- association ends, -> directed
@@ -105,6 +108,21 @@ Class Customer
 
 </details>
 
+### 이런 식으로 요청해 보세요
+
+```text
+# 설계 리뷰
+staruml-mdj-export로 design.mdj를 변환해서 클래스 책임, 결합도, 누락된 관계를 검토해줘.
+
+# 다이어그램 간 불일치 점검
+system.mdj를 staruml-mdj-export로 분석해줘. [off]에 남은 요소와
+시퀀스 메시지가 클래스 연산과 일치하는지 확인해줘.
+
+# Mermaid 문서화
+architecture.mdj의 모든 다이어그램을 staruml-mdj-export로 Mermaid 문서화하고
+변환 주의 사항까지 요약해줘.
+```
+
 ### 경량 표기법 읽는 법
 
 | 표기 | 의미 |
@@ -119,29 +137,15 @@ Class Customer
 
 전체 표기법과 스키마는 [skills/staruml-mdj-export/references/output-formats.md](skills/staruml-mdj-export/references/output-formats.md)에서 확인할 수 있습니다.
 
-### 실전 프롬프트 예시
-
-```text
-# 설계 리뷰
-staruml-mdj-export로 design.mdj를 경량 TXT(--mode text)로 변환한 뒤,
-클래스 책임, 결합도, 누락된 관계를 검토해줘.
-
-# 다이어그램 간 불일치 점검
-system.mdj를 staruml-mdj-export로 변환해서 [off]에 남은 요소와
-시퀀스 메시지가 클래스 연산과 일치하는지 확인해줘.
-
-# Mermaid 문서화
-architecture.mdj를 --mode all로 변환하고,
-생성된 diagrams/*.md 내용과 변환 주의 사항을 요약해줘.
-```
-
 ## 출력 형식
 
-| 목적 | CLI 옵션 | 생성 파일 |
-| :--- | :--- | :--- |
-| 설계 검토용 단일 AI 입력 | `--mode text` | `model.ai.txt` |
-| 프로그램에서 읽는 요약 데이터 | `--mode json` | `model.compact.json` |
-| 다이어그램 문서 + 정규화 모델 | `--mode all` *(기본값)* | `model.ai.txt`, `model.compact.json`, `model.json`, `model.ai.md`, `diagrams/*.md` |
+에이전트에게 원하는 목적을 말하면 스킬이 적절한 모드를 자동으로 선택합니다.
+
+| 목적 | 에이전트 요청 예시 | 스킬 모드 | 생성 파일 |
+| :--- | :--- | :--- | :--- |
+| 설계 검토용 단일 AI 입력 | *"경량 텍스트로"* / *"설계 리뷰용으로"* | `text` | `model.ai.txt` |
+| 프로그램에서 읽는 요약 데이터 | *"경량 JSON으로"* | `json` | `model.compact.json` |
+| 다이어그램 문서 + 정규화 모델 | *"전체 변환"* / *"Mermaid 문서화"* | `all` *(기본값)* | `model.ai.txt`, `model.compact.json`, `model.json`, `model.ai.md`, `diagrams/*.md` |
 
 > [!NOTE]
 > 참조된 내장 이미지나 비어 있지 않은 스테레오타입 아이콘은 `model.assets.json`으로 분리 저장되며, 경량 본문에는 `asset=model.assets.json#A1` 참조만 남습니다.
@@ -177,9 +181,9 @@ staruml-mdj-export/
 ├── plugin.json                      # 루트 플러그인 매니페스트
 ├── skills/
 │   └── staruml-mdj-export/          # 실제 스킬 본체 (SSOT)
-│       ├── SKILL.md
-│       ├── agents/openai.yaml
-│       ├── scripts/                 # 변환기 & Mermaid 검증기
+│       ├── SKILL.md                 # 에이전트 지침
+│       ├── agents/openai.yaml       # Codex 스킬 메타데이터
+│       ├── scripts/                 # 내장 변환기 & Mermaid 검증기
 │       └── references/              # 출력 스펙, 검증, 벤치마크 문서
 ├── examples/banking.mdj             # 최소 다중 다이어그램 예제
 ├── tests/                           # 단위 테스트 & StarUML 픽스처
@@ -197,10 +201,20 @@ staruml-mdj-export/
 
 ## 개발
 
+<details>
+<summary>단위 테스트 및 내장 스크립트 직접 실행 (기여자 / CI용)</summary>
+
 ```bash
+# 단위 테스트 실행
 python3 -m unittest discover -s tests -v
+
+# 내장 변환기 직접 실행 (평소에는 스킬이 내부적으로 호출)
 python3 skills/staruml-mdj-export/scripts/mdj_export.py examples/banking.mdj -o output --mode all
 ```
+
+*(루트 호환 래퍼 `python3 mdj_to_markdown.py ...`도 그대로 사용할 수 있습니다.)*
+
+</details>
 
 CI는 [`.github/workflows/tests.yml`](.github/workflows/tests.yml)에서 Python `3.9`와 `3.13`으로 실행됩니다. 선택적 Mermaid SVG 검증은 [skills/staruml-mdj-export/references/validation.md](skills/staruml-mdj-export/references/validation.md)를 참고하세요.
 
