@@ -7,7 +7,7 @@
 - **Python 3.9+** available in the agent's environment (standard library only — no `pip install` needed; the skill runs its bundled converter automatically)
 - **Optional (Mermaid SVG verification only):** local Mermaid, Puppeteer, and Chrome (see [skills/staruml-mdj-export/references/validation.md](skills/staruml-mdj-export/references/validation.md))
 
-## Option 1 — Claude Code Plugin Marketplace
+## Claude Code
 
 ```text
 /plugin marketplace add neuroner0425/staruml-mdj-export
@@ -17,19 +17,44 @@
 Manifests shipped in this repository:
 - [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json)
 - [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json)
-- [`plugin.json`](plugin.json)
 
-## Option 2 — Skills CLI
-
-Auto-discovers `skills/staruml-mdj-export/SKILL.md`:
+## OpenAI Codex
 
 ```bash
-npx skills add neuroner0425/staruml-mdj-export
+codex plugin marketplace add neuroner0425/staruml-mdj-export
+codex plugin add staruml-mdj-export@staruml-mdj-export
 ```
 
-## Option 3 — Local Symlink Script (`install.sh`)
+Manifest shipped in this repository:
+- [`.codex-plugin/plugin.json`](.codex-plugin/plugin.json)
 
-Clone this repository and run from its root:
+## Antigravity
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export -a antigravity
+```
+
+## Cursor
+
+Open **Settings → Rules → Add Rule → Remote Rule (GitHub)** and enter:
+
+```text
+neuroner0425/staruml-mdj-export
+```
+
+## Universal CLI
+
+```bash
+# Skills CLI (auto-discovers skills/staruml-mdj-export/SKILL.md)
+npx skills add https://github.com/neuroner0425/staruml-mdj-export
+
+# GitHub CLI
+gh skill install neuroner0425/staruml-mdj-export
+```
+
+## Local Symlink Script (`install.sh`)
+
+For local checkouts or offline environments:
 
 ```bash
 git clone https://github.com/neuroner0425/staruml-mdj-export.git

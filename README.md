@@ -32,29 +32,56 @@ This **Agent Skill** runs a bundled zero-dependency converter on your behalf and
 
 ## Installation
 
-### Claude Code Marketplace
+### Claude Code
 
 ```text
 /plugin marketplace add neuroner0425/staruml-mdj-export
 /plugin install staruml-mdj-export@staruml-mdj-export
 ```
 
-### Skills CLI
+### OpenAI Codex
 
 ```bash
-npx skills add neuroner0425/staruml-mdj-export
+codex plugin marketplace add neuroner0425/staruml-mdj-export
+codex plugin add staruml-mdj-export@staruml-mdj-export
 ```
 
-### Local Symlink Script
+### Antigravity
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export -a antigravity
+```
+
+### Cursor
+
+Open **Settings → Rules → Add Rule → Remote Rule (GitHub)** and enter:
+
+```text
+neuroner0425/staruml-mdj-export
+```
+
+### Universal CLI
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export
+# or
+gh skill install neuroner0425/staruml-mdj-export
+```
+
+<details>
+<summary>Local symlink script (<code>install.sh</code> / <code>update.sh</code>)</summary>
 
 ```bash
 git clone https://github.com/neuroner0425/staruml-mdj-export.git
 cd staruml-mdj-export
 bash install.sh all          # or: codex, claude, antigravity
 bash install.sh --check all  # verify symlink status
+bash update.sh               # pull updates and verify links
 ```
 
-To pull updates and verify links later, run `bash update.sh`. For target paths, legacy link migration, uninstall, and troubleshooting, see **[INSTALL.md](INSTALL.md)**.
+</details>
+
+For target paths, legacy link migration, uninstall, and troubleshooting, see **[INSTALL.md](INSTALL.md)**.
 
 ## How It Works
 
@@ -179,6 +206,7 @@ All **29** diagram types returned by StarUML's `getDiagramIds()` were converted 
 ```text
 staruml-mdj-export/
 ├── .claude-plugin/                  # Claude Code plugin & marketplace manifests
+├── .codex-plugin/                   # Codex plugin manifest
 ├── plugin.json                      # Root plugin manifest
 ├── skills/
 │   └── staruml-mdj-export/          # Skill payload (SSOT)

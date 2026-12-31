@@ -32,29 +32,56 @@ StarUML `.mdj` 원본은 배치 좌표, 뷰 계층, 중복 참조가 가득한 �
 
 ## 설치
 
-### Claude Code 마켓플레이스
+### Claude Code
 
 ```text
 /plugin marketplace add neuroner0425/staruml-mdj-export
 /plugin install staruml-mdj-export@staruml-mdj-export
 ```
 
-### Skills CLI
+### OpenAI Codex
 
 ```bash
-npx skills add neuroner0425/staruml-mdj-export
+codex plugin marketplace add neuroner0425/staruml-mdj-export
+codex plugin add staruml-mdj-export@staruml-mdj-export
 ```
 
-### 로컬 심볼릭 링크 스크립트
+### Antigravity
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export -a antigravity
+```
+
+### Cursor
+
+**Settings → Rules → Add Rule → Remote Rule (GitHub)**에서 아래 주소를 입력하세요.
+
+```text
+neuroner0425/staruml-mdj-export
+```
+
+### 범용 CLI
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export
+# 또는
+gh skill install neuroner0425/staruml-mdj-export
+```
+
+<details>
+<summary>로컬 심볼릭 링크 스크립트 (<code>install.sh</code> / <code>update.sh</code>)</summary>
 
 ```bash
 git clone https://github.com/neuroner0425/staruml-mdj-export.git
 cd staruml-mdj-export
 bash install.sh all          # 또는: codex, claude, antigravity
 bash install.sh --check all  # 링크 상태 확인
+bash update.sh               # 업데이트 및 링크 확인
 ```
 
-업데이트 후 링크를 확인하려면 `bash update.sh`를 실행하세요. 설치 경로, 구버전 링크 정리, 제거, 문제 해결은 **[INSTALL.md](INSTALL.md)**를 참고하세요.
+</details>
+
+설치 경로, 구버전 링크 정리, 제거, 문제 해결은 **[INSTALL.md](INSTALL.md)**를 참고하세요.
 
 ## 동작 원리
 
@@ -178,6 +205,7 @@ StarUML의 `getDiagramIds()`가 제공하는 **29종** 다이어그램 변환을
 ```text
 staruml-mdj-export/
 ├── .claude-plugin/                  # Claude Code 플러그인 & 마켓플레이스 매니페스트
+├── .codex-plugin/                   # Codex 플러그인 매니페스트
 ├── plugin.json                      # 루트 플러그인 매니페스트
 ├── skills/
 │   └── staruml-mdj-export/          # 실제 스킬 본체 (SSOT)

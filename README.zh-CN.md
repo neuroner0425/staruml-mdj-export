@@ -32,29 +32,56 @@ StarUML 原始 `.mdj` 文件是充满布局坐标、视图层级和重复引用�
 
 ## 安装
 
-### Claude Code Marketplace
+### Claude Code
 
 ```text
 /plugin marketplace add neuroner0425/staruml-mdj-export
 /plugin install staruml-mdj-export@staruml-mdj-export
 ```
 
-### Skills CLI
+### OpenAI Codex
 
 ```bash
-npx skills add neuroner0425/staruml-mdj-export
+codex plugin marketplace add neuroner0425/staruml-mdj-export
+codex plugin add staruml-mdj-export@staruml-mdj-export
 ```
 
-### 本地软链接脚本
+### Antigravity
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export -a antigravity
+```
+
+### Cursor
+
+打开 **Settings → Rules → Add Rule → Remote Rule (GitHub)** 并输入：
+
+```text
+neuroner0425/staruml-mdj-export
+```
+
+### 通用 CLI
+
+```bash
+npx skills add https://github.com/neuroner0425/staruml-mdj-export
+# 或
+gh skill install neuroner0425/staruml-mdj-export
+```
+
+<details>
+<summary>本地软链接脚本 (<code>install.sh</code> / <code>update.sh</code>)</summary>
 
 ```bash
 git clone https://github.com/neuroner0425/staruml-mdj-export.git
 cd staruml-mdj-export
 bash install.sh all          # 或: codex, claude, antigravity
 bash install.sh --check all  # 检查软链接状态
+bash update.sh               # 拉取更新并检查链接
 ```
 
-拉取更新并复检链接可运行 `bash update.sh`。安装路径、旧链接迁移、卸载和排查指南请见 **[INSTALL.md](INSTALL.md)**。
+</details>
+
+安装路径、旧链接迁移、卸载和排查指南请见 **[INSTALL.md](INSTALL.md)**。
 
 ## 工作原理
 
@@ -178,6 +205,7 @@ Class Customer
 ```text
 staruml-mdj-export/
 ├── .claude-plugin/                  # Claude Code 插件与市场清单
+├── .codex-plugin/                   # Codex 插件清单
 ├── plugin.json                      # 根目录插件清单
 ├── skills/
 │   └── staruml-mdj-export/          # 技能本体 (SSOT)
